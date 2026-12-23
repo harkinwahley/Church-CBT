@@ -345,8 +345,20 @@
 
 </head>
 <body>
+<div class="container" id="home-page">
+    <img src="logo.png" class="logo-placeholder" alt="Church Logo">
+    <h2>THE WAY OF GOD BIBLE MINISTRY</h2>
+    <p>Select the examination you want to take.</p>
 
-    <div class="container" id="signup-page">
+    <button onclick="showBibleExam()" style="width:100%;">
+        Sunday School Examination
+    </button>
+
+    <button onclick="showMediaExam()" style="width:100%; background:#102642;">
+        Media Team Examination
+    </button>
+</div>
+   <div class="container hidden" id="signup-page">
        <img src="logo.png" class="logo-placeholder" onclick="adminClick()" alt="Church Logo">
         <h2>THE WAY OF GOD BIBLE MINISTRY</h2>
         <h3>Sunday School Exam - (DECEMBER 2026)</h3>
@@ -356,7 +368,50 @@
         <button onclick="generateID()">Sign Up</button>
         <p style="font-size: 0.8em; margin-top: 15px;">Already have an ID? <a href="#" onclick="showLogin()">Login here</a></p>
     </div>
+<!-- MEDIA TEAM SIGNUP PAGE -->
+<div class="container hidden" id="media-signup-page">
+    <img src="logo.png" class="logo-placeholder" alt="Church Logo">
 
+    <h2>THE WAY OF GOD BIBLE MINISTRY</h2>
+    <h3>Media Team Examination</h3>
+
+    <p>Register to participate in the Media Team examination.</p>
+
+    <input type="text" id="media-first-name" placeholder="First Name">
+    <input type="text" id="media-last-name" placeholder="Last Name">
+
+    <input type="password" id="media-password"
+        placeholder="Enter Exam Access Password">
+
+    <button onclick="mediaGenerateID()">Sign Up</button>
+
+    <p>
+        Already have an ID?
+        <a href="#" onclick="mediaShowLogin()">Login here</a>
+    </p>
+
+    <button onclick="location.reload()" style="background:#102642;">
+        Back to Homepage
+    </button>
+</div>
+    <!-- MEDIA TEAM INSTRUCTIONS -->
+<div class="container hidden" id="media-instructions-page">
+    <h2>Media Team Examination</h2>
+
+    <h3>Examination Instructions</h3>
+
+    <div style="text-align:left;">
+        <p>1. The objective examination contains 30 questions.</p>
+        <p>2. Questions are selected randomly from a pool of 40.</p>
+        <p>3. You have 15 minutes to complete the objective examination.</p>
+        <p>4. Each correct answer carries 1 mark.</p>
+        <p>5. The objective examination carries 30 marks.</p>
+        <p>6. Your practical assessment carries another 30 marks.</p>
+        <p>7. Total obtainable marks: 60.</p>
+    </div>
+
+    <button onclick="mediaPrepareExam()">Begin Examination</button>
+</div>
     <div class="container hidden" id="login-page">
         <img src="logo.png" class="logo-placeholder" id="bible-icon" onclick="adminClick()" alt="Church Logo">
         <h2>Login to Exam</h2>
@@ -380,7 +435,40 @@
     </p>
     <button onclick="prepareExam()">Begin Exam Now</button>
 </div>
+<!-- MEDIA TEAM EXAMINATION SCREEN -->
+<div class="container hidden" id="media-exam-page">
+    <h2>Media Team Examination</h2>
 
+    <div class="timer" id="media-countdown">15:00</div>
+
+    <div id="media-question-container"></div>
+
+    <div id="media-submit-section" class="hidden"
+         style="margin-top:20px;">
+        <button onclick="mediaConfirmSubmit()"
+                style="background:#D97706; width:100%;">
+            Submit Examination
+        </button>
+    </div>
+</div>
+
+<!-- MEDIA TEAM RESULT SCREEN -->
+<div class="container hidden" id="media-result-page">
+    <div style="border:3px solid #087F5B; border-radius:20px;
+                padding:30px; background:#F0FAF6;">
+        <h2>Media Team Examination Completed!</h2>
+
+        <p id="media-score-display"
+           style="font-size:1.3em; font-weight:bold;"></p>
+
+        <p>Your objective examination result has been submitted.</p>
+        <p>Your practical assessment will be handled separately.</p>
+
+        <button onclick="location.reload()">
+            Return Home
+        </button>
+    </div>
+</div>
     <div class="container hidden" id="exam-page">
         <div class="timer" id="countdown">10:00</div>
         <div id="question-container"></div>
@@ -459,7 +547,16 @@
         } catch (e) {
             console.error("Auth failed", e);
         }
+// Homepage navigation
+window.showBibleExam = function() {
+    document.getElementById('home-page').classList.add('hidden');
+    document.getElementById('signup-page').classList.remove('hidden');
+};
 
+window.showMediaExam = function() {
+    document.getElementById('home-page').classList.add('hidden');
+    document.getElementById('media-signup-page').classList.remove('hidden');
+};
         // Global Application Variables
         let userName = '';
         let generatedId = '';
