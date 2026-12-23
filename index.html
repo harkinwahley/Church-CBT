@@ -557,6 +557,50 @@ window.showMediaExam = function() {
     document.getElementById('home-page').classList.add('hidden');
     document.getElementById('media-signup-page').classList.remove('hidden');
 };
+        
+const mediaQuestionBank = [
+{q:"What is the main function of a computer?",o:["To receive, process and store information","To connect different electrical appliances","To convert sound into printed documents","To display information without processing it"],a:0},
+{q:"Which computer device is primarily used to control the movement of the pointer on the screen?",o:["Keyboard","Monitor","Mouse","Scanner"],a:2},
+{q:"What is the primary function of a computer keyboard?",o:["To display information on the screen","To enter text, numbers and commands","To produce sound from the computer","To store files for future use"],a:1},
+{q:"Which of these is an operating system?",o:["Microsoft Word","Google Chrome","Microsoft PowerPoint","Microsoft Windows"],a:3},
+{q:"What is the correct way to turn off a computer?",o:["Disconnect the power cable while it is running","Press and hold the monitor power button","Use the computer's shutdown command","Remove the keyboard and mouse first"],a:2},
+{q:"Which device allows you to see the information being processed by a computer?",o:["Monitor","Keyboard","Microphone","Flash drive"],a:0},
+{q:"What is the main purpose of a flash drive?",o:["To connect a computer to the internet","To display information from the computer","To improve the computer's processing speed","To store and transfer digital files"],a:3},
+{q:"What is the major responsibility of a church media team?",o:["To organise the activities of every church department","To support church services through media and technology","To manage the church's financial records","To coordinate all musical performances"],a:1},
+{q:"What should a media operator do before a church service begins?",o:["Wait until the service starts before testing equipment","Check only the computer's appearance","Test equipment and prepare the necessary materials","Allow the previous operator to handle all preparations"],a:2},
+{q:"If a technical problem occurs during a church service, what should you do?",o:["Remain calm and try to resolve the problem","Immediately shut down all the equipment","Leave your duty post to find another operator","Stop displaying all presentations until the service ends"],a:0},
+{q:"Why is teamwork important in the media department?",o:["It allows one person to control every activity","It reduces the need for communication","It ensures that every member performs the same task","It helps members coordinate their responsibilities effectively"],a:3},
+{q:"Which of these qualities is most important for a media team member?",o:["Working independently without instructions","Punctuality, attentiveness and responsibility","Operating equipment without testing it","Performing tasks without communicating with others"],a:1},
+{q:"Why should media team members arrive early before a service?",o:["To have enough time to prepare and test equipment","To practise during the congregation's arrival","To complete their duties before other departments arrive","To avoid receiving instructions from their leaders"],a:0},
+{q:"What should you do if you do not understand an instruction given by your team leader?",o:["Carry out the task using your own judgement","Wait until another member makes a decision","Ask for clarification before carrying out the task","Ignore the instruction until it is repeated"],a:2},
+{q:"What is vMix mainly used for?",o:["Editing written documents and presentations","Managing computer files and folders","Designing posters and graphics","Producing live video, switching inputs and streaming events"],a:3},
+{q:"In vMix, what does the Preview window show?",o:["The video currently being broadcast to viewers","The input selected for the next output transition","The list of all saved recordings","The audio currently being received by the computer"],a:1},
+{q:"What does the Output (Program) window display in vMix?",o:["The input waiting to be selected","The list of available camera sources","The content currently being sent to the audience","The videos stored on the computer"],a:2},
+{q:"Which button is commonly used to move an input from Preview to Output in vMix?",o:["Settings","Record","Stream","Cut"],a:3},
+{q:"What is the purpose of adding a camera as an input in vMix?",o:["To make the camera footage available for live production","To save the camera battery while streaming","To transfer pictures automatically to the computer","To increase the computer's screen resolution"],a:0},
+{q:"What happens when you activate the Audio Mute button for an audio source in vMix?",o:["The audio volume increases automatically","The selected audio source is prevented from being heard","The audio is saved as a separate recording","The audio source is permanently removed from vMix"],a:1},
+{q:"What is the purpose of the Stream button in vMix?",o:["To switch between camera inputs","To record the production directly to the computer","To start or stop broadcasting to a configured streaming destination","To transfer videos from a camera to the computer"],a:2},
+{q:"If there is something wrong with the content displayed on the church screen, what should you do?",o:["Leave the content displayed until the service ends","Try correcting it while you look for an alternative","Restart the computer before checking the content","Disconnect the screen to prevent further display"],a:1},
+{q:"What is an input in vMix?",o:["A transition effect used between two videos","A setting used to control the computer's brightness","A button used to start a live broadcast","A source added to vMix, such as a camera, video or image"],a:3},
+{q:"Why is it important to check audio levels before live streaming?",o:["To ensure that the sound is clear and at an appropriate volume","To ensure that the camera displays the correct picture","To improve the resolution of the video output","To increase the speed of the internet connection"],a:0},
+{q:"What is EasyWorship mainly used for in a church?",o:["Editing videos and recording church services","Managing church membership and financial records","Preparing and displaying church presentations","Connecting cameras for live streaming"],a:2},
+{q:"Which of the following materials can be displayed using EasyWorship?",o:["Bible verses and song lyrics only","Announcements and sermon notes only","Pictures and videos only","Bible verses, songs, announcements, pictures and videos"],a:3},
+{q:"What is a schedule in EasyWorship?",o:["A collection of files stored in the computer's recycle bin","A list of presentation items arranged for a church service","A record of the computer's operating time","A list of internet websites used during a service"],a:1},
+{q:"Where can you search for Bible verses in EasyWorship?",o:["Audio","Media","Scripture","Schedule"],a:2},
+{q:"What should you do when the pastor announces a Bible passage during a service?",o:["Search for and display the correct Bible passage","Display the previous song until the pastor finishes preaching","Open the computer's file manager to search for the passage","Display a random Bible verse from the schedule"],a:0},
+{q:"What is the purpose of the Live output in EasyWorship?",o:["To show the list of items waiting in the schedule","To display the files available in the media library","To preview presentations before they are displayed","To show the selected presentation to the audience"],a:3},
+{q:"If a wrong song is displayed during worship, what should you do?",o:["Continue displaying it until the song ends","Correct the displayed content by selecting the appropriate song","Close EasyWorship and reopen it immediately","Remove all songs from the service schedule"],a:1},
+{q:"Why should you check song lyrics before displaying them?",o:["To ensure the lyrics are correct and properly arranged","To make the song play automatically","To increase the size of the presentation window","To ensure the song has background music"],a:0},
+{q:"What should you do if you cannot find a song in EasyWorship?",o:["Display another song with a similar title","Create a new song without checking its lyrics","Inform your team leader and check the song library","Remove the song from the service schedule"],a:2},
+{q:"Why is it important to prepare the EasyWorship schedule before a service?",o:["To reduce the number of songs in the church library","To prevent other operators from using the software","To make the computer start up faster","To make presentations organised and easier to display during the service"],a:3},
+{q:"What is live streaming?",o:["Saving a video on a computer for future viewing","Broadcasting an event over the internet as it happens","Transferring a recorded video between two computers","Playing a video from a storage device without internet access"],a:1},
+{q:"Which of these is most important for maintaining a stable live stream?",o:["A stable and reliable internet connection","A large computer monitor","A high-volume speaker","A wireless keyboard and mouse"],a:0},
+{q:"Why should a camera be properly positioned during a church service?",o:["To make the camera easier to carry","To prevent the camera from recording sound","To capture a clear and appropriate view of the service","To reduce the amount of light entering the room"],a:2},
+{q:"What should you do when the media HOD assigns you a task during a service?",o:["Wait for another member to perform the task","Carry out a different task that seems more important","Ask another department to handle the assignment","Listen carefully and carry out the task responsibly"],a:3},
+{q:"What is the main purpose of a microphone during a church service?",o:["To capture sound for amplification or recording","To display the speaker's image on a screen","To connect the camera to the computer","To control the volume of the presentation screen"],a:0},
+{q:"Why should media team members avoid unnecessary conversations during a service?",o:["To prevent other departments from communicating","To remain focused on their responsibilities","To reduce the number of people attending the service","To allow the congregation to operate the equipment"],a:1}
+];
+
         // MEDIA TEAM REGISTRATION AND LOGIN
 
 let mediaUserName = "";
@@ -684,6 +728,149 @@ window.mediaStartExam = async function() {
     if (!name || !id || !pwd) {
         return showMessageBox("Please enter your name, generated ID and examination password.");
     }
+
+// MEDIA TEAM EXAMINATION ENGINE
+
+window.mediaPrepareExam = function() {
+    mediaExamPool = [...mediaQuestionBank]
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 30)
+        .map(q => {
+            const options = q.o.map((text, index) => ({
+                text,
+                correct: index === q.a
+            })).sort(() => Math.random() - 0.5);
+
+            return {
+                question: q.q,
+                options: options
+            };
+        });
+
+    mediaAnswers = {};
+    mediaCurrentIdx = 0;
+
+    document.getElementById('media-instructions-page').classList.add('hidden');
+    document.getElementById('media-exam-page').classList.remove('hidden');
+
+    mediaRenderQuestion();
+
+    let remaining = 15 * 60;
+    document.getElementById('media-countdown').textContent = "15:00";
+
+    clearInterval(mediaTimer);
+
+    mediaTimer = setInterval(() => {
+        remaining--;
+
+        const minutes = Math.floor(remaining / 60);
+        const seconds = remaining % 60;
+
+        document.getElementById('media-countdown').textContent =
+            `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+        if (remaining <= 0) {
+            clearInterval(mediaTimer);
+            mediaSubmitExam();
+        }
+    }, 1000);
+};
+
+window.mediaRenderQuestion = function() {
+    const container = document.getElementById('media-question-container');
+    const q = mediaExamPool[mediaCurrentIdx];
+
+    container.innerHTML = `
+        <div style="text-align:left;">
+            <p><strong>Question ${mediaCurrentIdx + 1} of 30</strong></p>
+            <h3>${q.question}</h3>
+
+            ${q.options.map((option, index) => `
+                <label style="display:block; padding:12px; margin:8px 0;
+                    border:1px solid #ccc; border-radius:8px; cursor:pointer;">
+                    <input type="radio" name="media-answer"
+                        value="${index}"
+                        ${mediaAnswers[mediaCurrentIdx] === index ? 'checked' : ''}>
+                    ${String.fromCharCode(65 + index)}. ${option.text}
+                </label>
+            `).join('')}
+
+            <div style="display:flex; gap:10px; margin-top:20px;">
+                <button onclick="mediaPreviousQuestion()"
+                    ${mediaCurrentIdx === 0 ? 'disabled' : ''}>
+                    Previous
+                </button>
+
+                <button onclick="mediaNextQuestion()">
+                    ${mediaCurrentIdx === 29 ? 'Finish' : 'Next'}
+                </button>
+            </div>
+        </div>
+    `;
+
+    container.querySelectorAll('input[name="media-answer"]').forEach(input => {
+        input.addEventListener('change', () => {
+            mediaAnswers[mediaCurrentIdx] = Number(input.value);
+        });
+    });
+};
+
+window.mediaNextQuestion = function() {
+    if (mediaCurrentIdx < 29) {
+        mediaCurrentIdx++;
+        mediaRenderQuestion();
+    } else {
+        mediaConfirmSubmit();
+    }
+};
+
+window.mediaPreviousQuestion = function() {
+    if (mediaCurrentIdx > 0) {
+        mediaCurrentIdx--;
+        mediaRenderQuestion();
+    }
+};
+
+window.mediaConfirmSubmit = function() {
+    if (confirm("Are you sure you want to submit your examination?")) {
+        mediaSubmitExam();
+    }
+};
+
+window.mediaSubmitExam = async function() {
+    clearInterval(mediaTimer);
+
+    let score = 0;
+
+    mediaExamPool.forEach((q, index) => {
+        const selected = mediaAnswers[index];
+
+        if (selected !== undefined && q.options[selected].correct) {
+            score++;
+        }
+    });
+
+    document.getElementById('media-exam-page').classList.add('hidden');
+    document.getElementById('media-result-page').classList.remove('hidden');
+
+    document.getElementById('media-score-display').textContent =
+        `${mediaUserName}, your objective score is ${score}/30.`;
+
+    try {
+        await addDoc(collection(db, 'mediaResults'), {
+            name: mediaUserName,
+            candidateId: mediaGeneratedId,
+            objectiveScore: score,
+            practicalScore: null,
+            totalScore: null,
+            date: new Date().toLocaleDateString(),
+            timestamp: Date.now()
+        });
+    } catch (error) {
+        console.error("Media result saving error:", error);
+        showMessageBox("Your score was calculated, but saving the result failed. Please notify the administrator.");
+    }
+};
 
     if (pwd !== MEDIA_EXAM_PASSWORD) {
         return showMessageBox("Incorrect examination password.");
