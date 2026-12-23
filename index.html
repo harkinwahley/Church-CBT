@@ -199,17 +199,19 @@
         <!-- <p style="font-size: 0.7em; margin-top: 20px; opacity: 0.5;">Admin: Tap Bible icon 5 times</p> -->
     </div>
 
-    <div class="container hidden" id="instructions-page">
-        <h2>Exam Instructions</h2>
-        <p style="text-align: left; font-size: 0.9em;">
-            1. Read all questions carefully.<br>
-            2. You have <b>10 minutes</b> for 20 questions.<br>
-            3. Questions are selected randomly from our pool of 24.<br>
-            4. Each student receives a unique sequence.<br>
-            5. Scores are sent automatically upon completion.
-        </p>
-        <button onclick="prepareExam()">Begin Exam Now</button>
-    </div>
+ <div class="container hidden" id="instructions-page">
+    <h2>Exam Instructions</h2>
+    <p style="text-align: left; font-size: 0.9em;">
+        1. Read all questions carefully.<br>
+        2. You have <b>10 minutes</b> to answer 30 questions.<br>
+        3. Questions are selected randomly from our pool of 48 questions.<br>
+        4. Each student receives a unique sequence of 30 questions.<br>
+        5. Each correct answer carries <b>2 marks</b>.<br>
+        6. Total marks obtainable: <b>60 marks</b>.<br>
+        7. Scores are sent automatically upon completion.
+    </p>
+    <button onclick="prepareExam()">Begin Exam Now</button>
+</div>
 
     <div class="container hidden" id="exam-page">
         <div class="timer" id="countdown">10:00</div>
@@ -398,7 +400,7 @@
 
         window.prepareExam = function() {
             const shuffledPool = shuffle(ALL_QUESTIONS);
-            examPool = shuffledPool.slice(0, 20); 
+            examPool = shuffledPool.slice(0, 30); 
             
             document.getElementById('instructions-page').classList.add('hidden');
             document.getElementById('exam-page').classList.remove('hidden');
@@ -423,7 +425,7 @@
             const cont = document.getElementById('question-container');
             cont.innerHTML = `
                 <div class="question">
-                    <h3 style="color:#4CAF50;">Question ${idx + 1} of 20</h3>
+                    <h3 style="color:#4CAF50;">Question ${idx + 1} of 30</h3>
                     <p style="font-weight:bold; margin-bottom: 20px;">${q.q}</p>
                     <div class="options">
                         ${Object.keys(q.options).map(key => `
@@ -436,11 +438,11 @@
                 </div>
                 <div class="navigation-buttons">
                     ${idx > 0 ? `<button onclick="saveAndMove(${idx-1})">Previous</button>` : '<span></span>'}
-                    ${idx < 19 ? `<button onclick="saveAndMove(${idx+1})">Next Question</button>` : '<span></span>'}
+                   ${idx < 29 ? `<button onclick="saveAndMove(${idx+1})">Next Question</button>` : '<span></span>'}
                 </div>
             `;
             const subSec = document.getElementById('submit-section');
-            if(idx === 19) subSec.classList.remove('hidden');
+           if(idx === 29) subSec.classList.remove('hidden');
             else subSec.classList.add('hidden');
         }
 
@@ -459,14 +461,14 @@
         async function submitFinal() {
             clearInterval(timer);
             let score = 0;
-            examPool.forEach(q => { if(answers[q.id] === q.correct) score++; });
+           examPool.forEach(q => { if(answers[q.id] === q.correct) score += 2; });
             
             const results = {
                 name: userName,
                 id: generatedId || "GUEST",
                 score,
-                total: 20,
-                percent: Math.round((score/20)*100) + "%",
+                total: 60,
+                percent: Math.round((score/60)*100) + "%",
                 date: new Date().toLocaleDateString(),
                 timestamp: Date.now()
             };
