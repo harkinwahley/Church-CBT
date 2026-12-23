@@ -714,10 +714,10 @@ window.mediaGenerateID = async function() {
             `Registration successful! Your Media Team ID is ${mediaGeneratedId}. Please keep it safe.`
         );
 
-    } catch (error) {
-        console.error("Media registration error:", error);
-        showMessageBox("Registration failed. Please check your internet connection and try again.");
-    }
+   } catch (error) {
+    console.error("Media registration error:", error);
+    showMessageBox("Registration failed: " + error.code + " - " + error.message);
+}
 };
 
 window.mediaStartExam = async function() {
