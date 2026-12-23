@@ -521,7 +521,7 @@
     <div id="sunday-results-section">
         <h3>Sunday School Examination</h3>
         <div style="overflow-x:auto;">
-            <table>
+           <table id="results-table">
                 <thead>
                     <tr>
                         <th>Date</th>
@@ -904,69 +904,6 @@ window.mediaSubmitExam = async function() {
         }
     });
 
-// ADMIN DASHBOARD: SEPARATE EXAMINATION RESULTS
-
-window.loadSundaySchoolResults = async function() {
-    document.getElementById('sunday-results-section').classList.remove('hidden');
-    document.getElementById('media-results-section').classList.add('hidden');
-
-    const tbody = document.getElementById('sunday-results-body');
-    tbody.innerHTML = '<tr><td colspan="5">Loading results...</td></tr>';
-
-    try {
-        const snapshot = await getDocs(collection(db, 'examResults'));
-        const records = snapshot.docs.map(doc => doc.data());
-
-        records.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-
-        tbody.innerHTML = records.length ? records.map(r => `
-            <tr>
-                <td>${r.date || '-'}</td>
-                <td>${r.name || r.studentName || '-'}</td>
-                <td>${r.id || r.examId || '-'}</td>
-                <td>${r.score ?? '-'}</td>
-                <td>${r.percentage ?? '-'}</td>
-            </tr>
-        `).join('') : '<tr><td colspan="5">No Sunday School results found.</td></tr>';
-
-    } catch (error) {
-        console.error(error);
-        tbody.innerHTML = '<tr><td colspan="5">Unable to load Sunday School results.</td></tr>';
-    }
-};
-
-window.loadMediaResults = async function() {
-    document.getElementById('media-results-section').classList.remove('hidden');
-    document.getElementById('sunday-results-section').classList.add('hidden');
-
-    const tbody = document.getElementById('media-results-body');
-    tbody.innerHTML = '<tr><td colspan="6">Loading results...</td></tr>';
-
-    try {
-        const snapshot = await getDocs(collection(db, 'mediaResults'));
-        const records = snapshot.docs.map(doc => ({
-            firestoreId: doc.id,
-            ...doc.data()
-        }));
-
-        records.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-
-        tbody.innerHTML = records.length ? records.map(r => `
-            <tr>
-                <td>${r.date || '-'}</td>
-                <td>${r.name || '-'}</td>
-                <td>${r.candidateId || '-'}</td>
-                <td>${r.objectiveScore ?? 0}/30</td>
-                <td>${r.practicalScore ?? 'Pending'}</td>
-                <td>${r.totalScore ?? 'Pending'}</td>
-            </tr>
-        `).join('') : '<tr><td colspan="6">No Media Team results found.</td></tr>';
-
-    } catch (error) {
-        console.error(error);
-        tbody.innerHTML = '<tr><td colspan="6">Unable to load Media Team results.</td></tr>';
-    }
-};
 
     document.getElementById('media-exam-page').classList.add('hidden');
     document.getElementById('media-result-page').classList.remove('hidden');
@@ -1018,29 +955,90 @@ window.loadMediaResults = async function() {
     }
 };
         
-let adminLogoClicks = 0;
-let adminLogoTimer = null;
+// ADMIN DASHBOARD: LOGIN AND RESULTS
+
+let adminCounter = 0;
 
 window.adminClick = function() {
-    adminLogoClicks++;
+    adminCounter++;
 
-    clearTimeout(adminLogoTimer);
+    if (adminCounter >= 5) {
+        adminCounter = 0;
 
-    adminLogoTimer = setTimeout(() => {
-        adminLogoClicks = 0;
-    }, 2000);
+        const pass = prompt("Admin Secret Code:");
 
-    if (adminLogoClicks >= 5) {
-        adminLogoClicks = 0;
+        if (pass === ADMIN_PASS) {
+            document.querySelectorAll('.container').forEach(page => {
+                page.classList.add('hidden');
+            });
 
-        document.querySelectorAll('.container').forEach(page => {
-            page.classList.add('hidden');
-        });
-
-        document.getElementById('admin-page').classList.remove('hidden');
+            document.getElementById('admin-page').classList.remove('hidden');
+            window.loadSundaySchoolResults();
+        } else {
+            alert("Incorrect Admin Code");
+        }
     }
 };
 
+window.loadSundaySchoolResults = async function() {
+    document.getElementById('sunday-results-section').classList.remove('hidden');
+    document.getElementById('media-results-section').classList.add('hidden');
+
+    const tbody = document.getElementById('sunday-results-body');
+    tbody.innerHTML = '<tr><td colspan="5">Loading results...</td></tr>';
+
+    try {
+        const snapshot = await getDocs(collection(db, 'examResults'));
+        const records = snapshot.docs.map(doc => doc.data());
+
+        records.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+        tbody.innerHTML = records.length ? records.map(r => `
+            <tr>
+                <td>${r.date || '-'}</td>
+                <td>${r.name || r.studentName || '-'}</td>
+                <td>${r.id || r.examId || '-'}</td>
+                <td>${r.score ?? '-'}</td>
+                <td>${r.percent ?? r.percentage ?? '-'}</td>
+            </tr>
+        `).join('') : '<tr><td colspan="5">No Sunday School results found.</td></tr>';
+
+    } catch (error) {
+        console.error("Sunday School results error:", error);
+        tbody.innerHTML = '<tr><td colspan="5">Unable to load Sunday School results.</td></tr>';
+    }
+};
+
+window.loadMediaResults = async function() {
+    document.getElementById('media-results-section').classList.remove('hidden');
+    document.getElementById('sunday-results-section').classList.add('hidden');
+
+    const tbody = document.getElementById('media-results-body');
+    tbody.innerHTML = '<tr><td colspan="6">Loading results...</td></tr>';
+
+    try {
+        const snapshot = await getDocs(collection(db, 'mediaResults'));
+        const records = snapshot.docs.map(doc => doc.data());
+
+        records.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+        tbody.innerHTML = records.length ? records.map(r => `
+            <tr>
+                <td>${r.date || '-'}</td>
+                <td>${r.name || '-'}</td>
+                <td>${r.candidateId || '-'}</td>
+                <td>${r.objectiveScore ?? 0}/30</td>
+                <td>${r.practicalScore ?? 'Pending'}</td>
+                <td>${r.totalScore ?? 'Pending'}</td>
+            </tr>
+        `).join('') : '<tr><td colspan="6">No Media Team results found.</td></tr>';
+
+    } catch (error) {
+        console.error("Media Team results error:", error);
+        tbody.innerHTML = '<tr><td colspan="6">Unable to load Media Team results.</td></tr>';
+    }
+};
+        
         // Global Application Variables
         let userName = '';
         let generatedId = '';
@@ -1048,8 +1046,6 @@ window.adminClick = function() {
         let answers = {};
         let currentIdx = 0;
         let timer;
-        let adminCounter = 0;
-
         
         // Security Passwords configuration
         const ADMIN_PASS = "admin123";
@@ -1260,55 +1256,7 @@ const ALL_QUESTIONS = [
             }
         }
 
-        window.adminClick = function() {
-            adminCounter++;
-            if(adminCounter >= 5) {
-                const pass = prompt("Admin Secret Code:");
-                if(pass === ADMIN_PASS) { 
-                    document.getElementById('signup-page').classList.add('hidden');
-                    document.getElementById('login-page').classList.add('hidden');
-                    document.getElementById('admin-page').classList.remove('hidden');
-                    showAdminDashboard();
-                } else { 
-                    alert("Incorrect Code"); adminCounter = 0; 
-                }
-            }
-        }
-
-        async function showAdminDashboard() {
-            const body = document.getElementById('results-body');
-            body.innerHTML = '<tr><td colspan="5">Loading data...</td></tr>';
-            
-            try {
-                const colRef = collection(db, collectionName);
-                const snapshot = await getDocs(query(colRef));
-                const data = snapshot.docs.map(doc => doc.data());
-                
-                // Sort by real-time timestamps
-                data.sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
-                body.innerHTML = '';
-                
-                if(data.length === 0) {
-                    body.innerHTML = '<tr><td colspan="5">No student records found.</td></tr>';
-                    return;
-                }
-
-                data.forEach(r => {
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td>${r.date || 'N/A'}</td>
-                        <td><b>${r.name}</b></td>
-                        <td>${r.id}</td>
-                       <td>${r.score}/60</td>
-                        <td style="color:${parseInt(r.percent) >= 50 ? 'green' : 'red'}">${r.percent}</td>
-                    `;
-                    body.appendChild(tr);
-                });
-            } catch (err) {
-                console.error("Fetch Error:", err);
-                body.innerHTML = `<tr><td colspan="5" style="color:red;">Failed to retrieve records: ${err.message}</td></tr>`;
-            }
-        }
+       
     </script>
 </body>
 </html>
