@@ -475,7 +475,7 @@
 
             // Immediately show the layout changes to the student
             document.getElementById('exam-page').classList.add('hidden');
-            document.getElementById('score-display').textContent = `Score: ${score} / 20 (${results.percent})`;
+            document.getElementById('score-display').textContent = `Score: ${score} / 60 (${results.percent})`
             document.getElementById('result-page').classList.remove('hidden');
             
             // Securely back up to Firestore cloud database instantly
