@@ -921,6 +921,30 @@ window.mediaSubmitExam = async function() {
         showMessageBox("Unable to verify your details. Please try again.");
     }
 };
+        
+let adminLogoClicks = 0;
+let adminLogoTimer = null;
+
+window.adminClick = function() {
+    adminLogoClicks++;
+
+    clearTimeout(adminLogoTimer);
+
+    adminLogoTimer = setTimeout(() => {
+        adminLogoClicks = 0;
+    }, 2000);
+
+    if (adminLogoClicks >= 5) {
+        adminLogoClicks = 0;
+
+        document.querySelectorAll('.container').forEach(page => {
+            page.classList.add('hidden');
+        });
+
+        document.getElementById('admin-page').classList.remove('hidden');
+    }
+};
+
         // Global Application Variables
         let userName = '';
         let generatedId = '';
